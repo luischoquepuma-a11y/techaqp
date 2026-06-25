@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech AQP - Galería</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #0f172a; }
+
+/* === NAVBAR (común) === */
+.navbar {
+  background: #0f172a;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.navbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.navbar-brand .logo-icon {
+  width: 32px; height: 32px;
+  background: #06b6d4;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 16px; color: white;
+}
+.navbar-brand span { font-size: 1.15rem; font-weight: 700; color: white; }
+.navbar-links { display: flex; align-items: center; gap: 2px; }
+.navbar-links a {
+  color: #94a3b8; text-decoration: none; padding: 8px 14px;
+  border-radius: 6px; font-size: 0.85rem; font-weight: 500; transition: all 0.15s;
+}
+.navbar-links a:hover { background: rgba(255,255,255,0.06); color: #e2e8f0; }
+.navbar-links a.active { background: rgba(6,182,212,0.1); color: #22d3ee; }
+.navbar-links .cart-badge {
+  background: #ef4444; color: white; font-size: 0.65rem;
+  font-weight: 600; padding: 1px 6px; border-radius: 99px; margin-left: 4px;
+}
+.navbar-right { display: flex; align-items: center; gap: 16px; }
+.navbar-right .avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 600; font-size: 0.8rem;
+}
+.navbar-right .user-name { color: white; font-size: 0.85rem; font-weight: 500; }
+.navbar-right .admin-badge {
+  font-size: 0.6rem; background: rgba(250,204,21,0.15);
+  color: #eab308; padding: 2px 8px; border-radius: 99px; font-weight: 600;
+}
+
+.page { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
+
+/* === TOGGLE === */
+.toggle-bar {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 24px; align-items: center;
+}
+.toggle-bar label { font-size: 0.85rem; font-weight: 600; color: #475569; margin-right: 8px; }
+.toggle-btn {
+  padding: 8px 18px; border-radius: 8px;
+  font-size: 0.8rem; font-weight: 600; font-family: 'Inter', sans-serif;
+  border: 1px solid #e2e8f0; background: white; color: #64748b;
+  cursor: pointer; transition: all 0.15s;
+}
+.toggle-btn:hover { border-color: #06b6d4; color: #06b6d4; }
+.toggle-btn.active { background: #0f172a; color: white; border-color: #0f172a; }
+
+/* === FILTER BAR === */
+.filter-bar {
+  background: white; border-radius: 12px; padding: 16px 20px;
+  margin-bottom: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+.filter-bar input, .filter-bar select {
+  padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 8px;
+  font-size: 0.85rem; font-family: 'Inter', sans-serif;
+  background: #f8fafc; color: #0f172a; outline: none; transition: all 0.15s;
+}
+.filter-bar input:focus, .filter-bar select:focus {
+  border-color: #06b6d4; box-shadow: 0 0 0 3px rgba(6,182,212,0.08); background: white;
+}
+.filter-bar input { flex: 1; min-width: 180px; }
+.filter-actions { display: flex; gap: 8px; }
+.btn-search {
+  padding: 9px 20px; background: #0f172a; color: white; border: none;
+  border-radius: 8px; font-weight: 600; font-size: 0.85rem;
+  font-family: 'Inter', sans-serif; cursor: pointer;
+}
+.btn-search:hover { background: #1e293b; }
+.btn-clear {
+  padding: 9px 16px; background: #f1f5f9; color: #64748b;
+  border: none; border-radius: 8px; font-size: 0.85rem;
+  font-family: 'Inter', sans-serif; cursor: pointer; text-decoration: none;
+}
+.btn-clear:hover { background: #e2e8f0; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+
+/* === CARD STYLES === */
+
+/* === A - CLEAN === */
+.card-a {
+  background: white; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: box-shadow 0.2s;
+}
+.card-a:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+.card-a .thumb { height: 180px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+.card-a .body { padding: 16px; }
+.card-a .body .category { font-size: 0.7rem; color: #06b6d4; font-weight: 600; text-transform: uppercase; }
+.card-a .body h3 { font-size: 0.95rem; font-weight: 600; margin: 4px 0 2px; }
+.card-a .body .desc { font-size: 0.78rem; color: #94a3b8; line-height: 1.4; margin-bottom: 10px; }
+.card-a .body .price { font-size: 1.25rem; font-weight: 700; }
+.card-a .body .price small { font-size: 0.65rem; font-weight: 400; color: #94a3b8; }
+.card-a .foot { padding: 0 16px 16px; display: flex; gap: 8px; }
+.card-a .foot .btn-primary {
+  flex: 1; padding: 9px; background: #0f172a; color: white; border: none;
+  border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+  font-family: 'Inter', sans-serif; cursor: pointer;
+}
+.card-a .foot .btn-primary:hover { background: #1e293b; }
+.card-a .foot .btn-primary:disabled { background: #cbd5e1; cursor: not-allowed; }
+.card-a .foot .btn-edit {
+  width: 38px; background: #f1f5f9; color: #64748b;
+  border: none; border-radius: 8px; font-size: 0.9rem; cursor: pointer;
+}
+.card-a .foot .btn-edit:hover { background: #e2e8f0; color: #0f172a; }
+
+/* === B - CYAN ACCENT === */
+.card-b {
+  background: white; border-radius: 12px; overflow: hidden;
+  border: 1px solid #f1f5f9; transition: all 0.2s;
+}
+.card-b:hover { border-color: #cbd5e1; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+.card-b .thumb { height: 180px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+.card-b .body { padding: 16px; }
+.card-b .body .cat { font-size: 0.7rem; color: #0891b2; font-weight: 600; text-transform: uppercase; }
+.card-b .body h3 { font-size: 0.95rem; font-weight: 600; margin: 4px 0; }
+.card-b .body .desc { font-size: 0.78rem; color: #94a3b8; line-height: 1.4; }
+.card-b .body .row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.card-b .body .price { font-size: 1.25rem; font-weight: 700; }
+.card-b .body .stock-label { font-size: 0.72rem; font-weight: 500; }
+.card-b .foot { padding: 0 16px 16px; display: flex; gap: 8px; }
+.card-b .foot .btn-buy {
+  flex: 1; padding: 9px; background: linear-gradient(135deg, #06b6d4, #0891b2);
+  color: white; border: none; border-radius: 8px; font-size: 0.8rem;
+  font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer;
+}
+.card-b .foot .btn-buy:hover { box-shadow: 0 4px 12px rgba(6,182,212,0.25); }
+.card-b .foot .btn-buy:disabled { background: #cbd5e1; cursor: not-allowed; box-shadow: none; }
+.card-b .foot .btn-edit2 {
+  width: 38px; background: transparent; color: #94a3b8;
+  border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; cursor: pointer;
+}
+.card-b .foot .btn-edit2:hover { border-color: #06b6d4; color: #06b6d4; }
+
+/* === C - DARK TECH === */
+.card-c {
+  background: #0f172a; border-radius: 16px; overflow: hidden;
+  transition: all 0.25s;
+}
+.card-c:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+.card-c .thumb { height: 180px; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+.card-c .body { padding: 18px; }
+.card-c .body .cat { font-size: 0.65rem; color: #22d3ee; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.card-c .body h3 { font-size: 0.95rem; font-weight: 600; color: white; margin: 4px 0; }
+.card-c .body .desc { font-size: 0.75rem; color: #64748b; line-height: 1.4; }
+.card-c .body .row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.card-c .body .price { font-size: 1.3rem; font-weight: 700; color: #22d3ee; }
+.card-c .body .stock-label { font-size: 0.7rem; font-weight: 500; }
+.card-c .foot { padding: 0 18px 18px; display: flex; gap: 8px; }
+.card-c .foot .btn-buy {
+  flex: 1; padding: 10px; background: rgba(6,182,212,0.15);
+  color: #22d3ee; border: 1px solid rgba(6,182,212,0.25);
+  border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+  font-family: 'Inter', sans-serif; cursor: pointer; transition: all 0.2s;
+}
+.card-c .foot .btn-buy:hover { background: rgba(6,182,212,0.25); }
+.card-c .foot .btn-buy:disabled { opacity: 0.4; cursor: not-allowed; }
+.card-c .foot .btn-edit3 {
+  width: 40px; background: rgba(255,255,255,0.05); color: #64748b;
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+  font-size: 0.9rem; cursor: pointer; transition: all 0.15s;
+}
+.card-c .foot .btn-edit3:hover { background: rgba(255,255,255,0.1); color: white; }
+
+/* === D - GLASS === */
+.card-d {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  transition: all 0.25s;
+}
+.card-d:hover {
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+.card-d .thumb {
+  height: 180px;
+  background: linear-gradient(135deg, rgba(6,182,212,0.05), rgba(59,130,246,0.05));
+  display: flex; align-items: center; justify-content: center; font-size: 3rem;
+}
+.card-d .body { padding: 18px; }
+.card-d .body .cat {
+  font-size: 0.7rem; color: #0891b2; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.card-d .body h3 { font-size: 0.95rem; font-weight: 600; margin: 4px 0; color: #0f172a; }
+.card-d .body .desc { font-size: 0.78rem; color: #94a3b8; line-height: 1.4; }
+.card-d .body .row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.card-d .body .price { font-size: 1.25rem; font-weight: 700; color: #0f172a; }
+.card-d .body .stock-label { font-size: 0.7rem; font-weight: 500; }
+.card-d .foot { padding: 0 18px 18px; display: flex; gap: 8px; }
+.card-d .foot .btn-buy {
+  flex: 1; padding: 9px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white; border: none; border-radius: 10px;
+  font-size: 0.8rem; font-weight: 600;
+  font-family: 'Inter', sans-serif; cursor: pointer; transition: all 0.2s;
+}
+.card-d .foot .btn-buy:hover { box-shadow: 0 4px 16px rgba(15,23,42,0.2); }
+.card-d .foot .btn-buy:disabled { opacity: 0.5; cursor: not-allowed; }
+.card-d .foot .btn-edit4 {
+  width: 38px; background: rgba(6,182,212,0.08); color: #0891b2;
+  border: none; border-radius: 10px; font-size: 0.9rem; cursor: pointer;
+}
+.card-d .foot .btn-edit4:hover { background: rgba(6,182,212,0.15); }
+
+/* === CARD HIDDEN === */
+.card-a, .card-b, .card-c, .card-d { display: none; }
+.show-a .card-a { display: block; }
+.show-b .card-b { display: block; }
+.show-c .card-c { display: block; }
+.show-d .card-d { display: block; }
+
+/* === SECTION TITLE === */
+.section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.section-title h2 { font-size: 1.3rem; font-weight: 700; }
+.section-title .count { font-size: 0.8rem; color: #94a3b8; font-weight: 400; }
+
+/* === ALERT === */
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; }
+.alert-success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+
+/* === PAGINATION === */
+.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 32px; }
+.pagination a, .pagination span {
+  padding: 8px 14px; border-radius: 8px; font-size: 0.85rem;
+  font-weight: 500; text-decoration: none; transition: all 0.15s;
+}
+.pagination a { background: white; color: #475569; border: 1px solid #e2e8f0; }
+.pagination a:hover { border-color: #06b6d4; color: #06b6d4; }
+.pagination .active { background: #0f172a; color: white; border-color: #0f172a; }
+
+/* === CARD NAME === */
+.card-name {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  background: #f1f5f9;
+  display: inline-block;
+  border-radius: 99px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="#" class="navbar-brand">
+    <div class="logo-icon">T</div>
+    <span>Tech AQP</span>
+  </a>
+  <div class="navbar-links">
+    <a href="#" class="active">Tienda</a>
+    <a href="#">Carrito <span class="cart-badge">3</span></a>
+    <a href="#">Productos</a>
+    <a href="#">Categorías</a>
+  </div>
+  <div class="navbar-right">
+    <span class="user-name">Admin Tech</span>
+    <span class="admin-badge">Admin</span>
+    <div class="avatar">AT</div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="section-title">
+    <h2>Tienda</h2>
+    <span class="count">(10 productos)</span>
+  </div>
+
+  <div class="alert alert-success">✅ Producto agregado al carrito</div>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="Buscar productos..." value="laptop">
+    <select><option>Todas las categorías</option><option selected>Laptops</option><option>Smartphones</option><option>Audífonos</option><option>Accesorios</option></select>
+    <select><option>Más recientes</option><option>Nombre A-Z</option><option>Nombre Z-A</option><option selected>Menor precio</option><option>Mayor precio</option></select>
+    <div class="filter-actions">
+      <button class="btn-search">Buscar</button>
+      <a href="#" class="btn-clear">Limpiar</a>
+    </div>
+  </div>
+
+  <div class="toggle-bar">
+    <label>Estilo de tarjeta:</label>
+    <button class="toggle-btn active" onclick="switchStyle('a', this)">A · Clean</button>
+    <button class="toggle-btn" onclick="switchStyle('b', this)">B · Cyan</button>
+    <button class="toggle-btn" onclick="switchStyle('c', this)">C · Dark Tech</button>
+    <button class="toggle-btn" onclick="switchStyle('d', this)">D · Glass</button>
+  </div>
+
+  <div id="grid-container" class="grid show-a">
+
+    <!-- ==== A ==== -->
+    <div class="card-a">
+      <div class="thumb">💻</div>
+      <div class="body">
+        <div class="category">Laptops</div>
+        <h3>MacBook Air M3</h3>
+        <p class="desc">Apple MacBook Air con chip M3, 8GB RAM unificada, 256GB SSD</p>
+        <span class="price">$1,299.99 <small>USD</small></span>
+      </div>
+      <div class="foot">
+        <button class="btn-primary">🛒 Agregar</button>
+        <button class="btn-edit">✎</button>
+      </div>
+    </div>
+    <div class="card-a">
+      <div class="thumb">📱</div>
+      <div class="body">
+        <div class="category">Smartphones</div>
+        <h3>iPhone 16 Pro</h3>
+        <p class="desc">Apple iPhone 16 Pro con cámara de 48MP y chip A18 Pro</p>
+        <span class="price">$1,099.99 <small>USD</small></span>
+      </div>
+      <div class="foot">
+        <button class="btn-primary">🛒 Agregar</button>
+        <button class="btn-edit">✎</button>
+      </div>
+    </div>
+    <div class="card-a">
+      <div class="thumb">⌨️</div>
+      <div class="body">
+        <div class="category">Accesorios</div>
+        <h3>Teclado Redragon</h3>
+        <p class="desc">Teclado mecánico RGB, switches Cherry MX, retroiluminado</p>
+        <span class="price">$79.99 <small>USD</small></span>
+      </div>
+      <div class="foot">
+        <button class="btn-primary" disabled>🛒 Agotado</button>
+        <button class="btn-edit">✎</button>
+      </div>
+    </div>
+    <div class="card-a">
+      <div class="thumb">🎧</div>
+      <div class="body">
+        <div class="category">Audífonos</div>
+        <h3>AirPods Pro 2</h3>
+        <p class="desc">Audio espacial personalizado, cancelación de ruido activa</p>
+        <span class="price">$249.99 <small>USD</small></span>
+      </div>
+      <div class="foot">
+        <button class="btn-primary">🛒 Agregar</button>
+        <button class="btn-edit">✎</button>
+      </div>
+    </div>
+
+    <!-- ==== B ==== -->
+    <div class="card-b">
+      <div class="thumb">💻</div>
+      <div class="body">
+        <div class="cat">Laptops</div>
+        <h3>MacBook Air M3</h3>
+        <p class="desc">Apple MacBook Air con chip M3</p>
+        <div class="row">
+          <span class="price">$1,299.99</span>
+          <span class="stock-label" style="color:#059669;">● Disponible</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit2">✎</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <div class="thumb">📱</div>
+      <div class="body">
+        <div class="cat">Smartphones</div>
+        <h3>iPhone 16 Pro</h3>
+        <p class="desc">Cámara 48MP, chip A18 Pro</p>
+        <div class="row">
+          <span class="price">$1,099.99</span>
+          <span class="stock-label" style="color:#059669;">● Disponible</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit2">✎</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <div class="thumb">⌨️</div>
+      <div class="body">
+        <div class="cat">Accesorios</div>
+        <h3>Teclado Redragon</h3>
+        <p class="desc">Switches Cherry MX, RGB</p>
+        <div class="row">
+          <span class="price">$79.99</span>
+          <span class="stock-label" style="color:#dc2626;">● Agotado</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy" disabled>Agotado</button>
+        <button class="btn-edit2">✎</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <div class="thumb">🎧</div>
+      <div class="body">
+        <div class="cat">Audífonos</div>
+        <h3>AirPods Pro 2</h3>
+        <p class="desc">Audio espacial, cancelación ruido</p>
+        <div class="row">
+          <span class="price">$249.99</span>
+          <span class="stock-label" style="color:#d97706;">● Quedan 3</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit2">✎</button>
+      </div>
+    </div>
+
+    <!-- ==== C ==== -->
+    <div class="card-c">
+      <div class="thumb">💻</div>
+      <div class="body">
+        <div class="cat">Laptops</div>
+        <h3>MacBook Air M3</h3>
+        <p class="desc">Apple MacBook Air con chip M3, 8GB RAM, 256GB SSD</p>
+        <div class="row">
+          <span class="price">$1,299.99</span>
+          <span class="stock-label" style="color:#22d3ee;">● En stock</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit3">✎</button>
+      </div>
+    </div>
+    <div class="card-c">
+      <div class="thumb">📱</div>
+      <div class="body">
+        <div class="cat">Smartphones</div>
+        <h3>iPhone 16 Pro</h3>
+        <p class="desc">Cámara 48MP, chip A18 Pro</p>
+        <div class="row">
+          <span class="price">$1,099.99</span>
+          <span class="stock-label" style="color:#22d3ee;">● En stock</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit3">✎</button>
+      </div>
+    </div>
+    <div class="card-c">
+      <div class="thumb">⌨️</div>
+      <div class="body">
+        <div class="cat">Accesorios</div>
+        <h3>Teclado Redragon</h3>
+        <p class="desc">Switches Cherry MX, RGB retroiluminado</p>
+        <div class="row">
+          <span class="price">$79.99</span>
+          <span class="stock-label" style="color:#ef4444;">● Agotado</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy" disabled>Agotado</button>
+        <button class="btn-edit3">✎</button>
+      </div>
+    </div>
+    <div class="card-c">
+      <div class="thumb">🎧</div>
+      <div class="body">
+        <div class="cat">Audífonos</div>
+        <h3>AirPods Pro 2</h3>
+        <p class="desc">Audio espacial, cancelación de ruido</p>
+        <div class="row">
+          <span class="price">$249.99</span>
+          <span class="stock-label" style="color:#facc15;">● Quedan 3</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit3">✎</button>
+      </div>
+    </div>
+
+    <!-- ==== D ==== -->
+    <div class="card-d">
+      <div class="thumb">💻</div>
+      <div class="body">
+        <div class="cat">Laptops</div>
+        <h3>MacBook Air M3</h3>
+        <p class="desc">Apple MacBook Air con chip M3, 8GB RAM, 256GB SSD</p>
+        <div class="row">
+          <span class="price">$1,299.99</span>
+          <span class="stock-label" style="color:#059669;">● Disponible</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit4">✎</button>
+      </div>
+    </div>
+    <div class="card-d">
+      <div class="thumb">📱</div>
+      <div class="body">
+        <div class="cat">Smartphones</div>
+        <h3>iPhone 16 Pro</h3>
+        <p class="desc">Cámara 48MP, chip A18 Pro</p>
+        <div class="row">
+          <span class="price">$1,099.99</span>
+          <span class="stock-label" style="color:#059669;">● Disponible</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit4">✎</button>
+      </div>
+    </div>
+    <div class="card-d">
+      <div class="thumb">⌨️</div>
+      <div class="body">
+        <div class="cat">Accesorios</div>
+        <h3>Teclado Redragon</h3>
+        <p class="desc">Switches Cherry MX, RGB retroiluminado</p>
+        <div class="row">
+          <span class="price">$79.99</span>
+          <span class="stock-label" style="color:#dc2626;">● Agotado</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy" disabled>Agotado</button>
+        <button class="btn-edit4">✎</button>
+      </div>
+    </div>
+    <div class="card-d">
+      <div class="thumb">🎧</div>
+      <div class="body">
+        <div class="cat">Audífonos</div>
+        <h3>AirPods Pro 2</h3>
+        <p class="desc">Audio espacial, cancelación de ruido</p>
+        <div class="row">
+          <span class="price">$249.99</span>
+          <span class="stock-label" style="color:#d97706;">● Quedan 3</span>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn-buy">🛒 Agregar</button>
+        <button class="btn-edit4">✎</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pagination">
+    <a href="#">←</a>
+    <span class="active">1</span>
+    <a href="#">2</a>
+    <a href="#">→</a>
+  </div>
+
+</div>
+
+<script>
+function switchStyle(style, btn) {
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('grid-container');
+  grid.className = 'grid show-' + style;
+}
+</script>
+
+</body>
+</html>
